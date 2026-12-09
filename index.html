@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10223c">
+  <title>Gingerbread Village</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <main class="village" aria-labelledby="village-title">
+    <svg class="art-definitions" width="0" height="0" aria-hidden="true">
+      <defs>
+        <linearGradient id="snowbank" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#a4baca"/>
+          <stop offset=".44" stop-color="#829fb5"/>
+          <stop offset="1" stop-color="#5d7f9e"/>
+        </linearGradient>
+        <linearGradient id="cookie" x1="0" y1="0" x2=".75" y2="1">
+          <stop stop-color="#e2a165"/>
+          <stop offset=".58" stop-color="#bc7046"/>
+          <stop offset="1" stop-color="#9d543b"/>
+        </linearGradient>
+        <linearGradient id="dark-cookie" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#a86242"/>
+          <stop offset="1" stop-color="#773b34"/>
+        </linearGradient>
+        <linearGradient id="icing" x1="0" y1="0" x2=".2" y2="1">
+          <stop stop-color="#fff9e7"/>
+          <stop offset=".72" stop-color="#e9ecde"/>
+          <stop offset="1" stop-color="#b8d3d8"/>
+        </linearGradient>
+        <linearGradient id="moonlight" x1="0" y1="0" x2=".9" y2="1">
+          <stop stop-color="#fff6d4"/>
+          <stop offset="1" stop-color="#b1c8c5"/>
+        </linearGradient>
+        <pattern id="cookie-crumbs" width="24" height="28" patternUnits="userSpaceOnUse">
+          <path d="M3 8h1m11 2h1M7 21h1m11 4h1" stroke="#6e382d" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+          <path d="M8 5h1m10 12h1M3 26h1" stroke="#ffe0a2" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
+        </pattern>
+        <g id="pine">
+          <path d="M-3 1 4 0 5-59-2-57Z" fill="#244457"/>
+          <path d="M0-107c-6 15-9 21-18 30l10-1c-4 9-13 19-22 26l13-1c-6 11-16 19-24 26l20-2c-5 8-20 17-27 21 17 1 32-4 47-6 17 3 34 7 49 4-13-7-21-14-28-22l19 2c-9-7-19-16-23-24l12 1C19-60 14-69 9-79l9 3C10-86 5-97 0-107Z" fill="currentColor"/>
+          <path d="M0-103c-4 10-8 18-12 23l8-3m6-4 7 9m-20 8-13 14 14-4m22-6 10 12m-39 8-17 16 20-6m28-9 14 14m-49 11-14 8 20-3m12-18 2 12 12 6 15 3" fill="none" stroke="#c3d6dd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".56"/>
+        </g>
+        <g id="sprig" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+          <path d="M0 0c0-5-2-9-5-12m5 6 5-8m-5 10-7-3m8 4 7-5"/>
+        </g>
+        <g id="starlight" fill="none" stroke="#e0edeb" stroke-linecap="round">
+          <path d="M0-5v10m-5-5h10"/>
+          <path d="m-2.5-2.5 5 5m0-5-5 5" opacity=".42"/>
+        </g>
+        <g id="peppermint">
+          <circle r="13" fill="#fff2d9"/>
+          <path d="M0 0C-5-5-6-10-3-12l-5 2C-9-7-6-2 0 0Zm0 0c2-7 6-10 10-7l-4-4C2-11-1-6 0 0Zm0 0c7-1 12 1 12 5l1-5C11-4 5-4 0 0Zm0 0c4 6 4 11 0 13l6-2C8 7 5 2 0 0Zm0 0c-3 7-8 8-11 5l3 5C-4 11 0 6 0 0Zm0 0c-7 0-11-3-11-7l-2 5C-11 2-5 3 0 0Z" fill="currentColor"/>
+          <circle r="13" fill="none" stroke="#f8e4cb" stroke-width="1.5"/>
+        </g>
+        <g id="gumdrop">
+          <path d="M-5 0c0-5 1-8 5-8s5 3 5 8C3 2-3 2-5 0Z" fill="currentColor" stroke="#6b4561" stroke-opacity=".45" stroke-width=".6"/>
+          <path d="M-2-4h.5m3-1h.5M0-1h.5" stroke="#fff1db" stroke-width="1" stroke-linecap="round" opacity=".78"/>
+        </g>
+        <g id="cane">
+          <ellipse cx="14" cy="1" rx="17" ry="3" fill="#4c7090" opacity=".42"/>
+          <path d="M14 0v-39c0-14 19-14 19-1v2" fill="none" stroke="#783e49" stroke-width="11" stroke-linecap="round"/>
+          <path d="M14 0v-39c0-14 19-14 19-1v2" fill="none" stroke="#fff1d9" stroke-width="8" stroke-linecap="round"/>
+          <path d="m11-6 6-4m-6-6 6-4m-6-6 6-4m-6-6 6-4m2-4-2-5m11 5 2-5m0 11h6" fill="none" stroke="#c74158" stroke-width="2.8"/>
+          <path d="M6 1q7-5 15 0l4 2H3Z" fill="#d9e8e8"/>
+        </g>
+      </defs>
+    </svg>
+
+    <svg class="landscape landscape--wide" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#c8dce0" opacity=".68">
+        <circle cx="43" cy="110" r="1.4"/><circle cx="154" cy="221" r="1.2"/><circle cx="214" cy="161" r="1.4"/>
+        <circle cx="327" cy="245" r="1.8"/><circle cx="376" cy="91" r="1.4"/><circle cx="439" cy="185" r="1.1"/>
+        <circle cx="523" cy="36" r="1.2"/><circle cx="547" cy="224" r="1.4"/><circle cx="640" cy="128" r="1.8"/>
+        <circle cx="698" cy="202" r="1.1"/><circle cx="768" cy="80" r="1.2"/><circle cx="820" cy="173" r="1.4"/>
+        <circle cx="920" cy="197" r="1.2"/><circle cx="991" cy="57" r="1.3"/><circle cx="1123" cy="113" r="1.2"/>
+        <circle cx="1191" cy="242" r="1.6"/><circle cx="1287" cy="202" r="1.3"/><circle cx="1375" cy="115" r="1.1"/>
+        <circle cx="1413" cy="289" r="1.6"/><circle cx="947" cy="279" r="1.1"/><circle cx="1256" cy="295" r="1.4"/>
+        <circle cx="584" cy="300" r="1.5"/><circle cx="291" cy="303" r="1.2"/><circle cx="97" cy="287" r="1"/>
+      </g>
+      <g opacity=".62">
+        <use href="#starlight" transform="translate(117 168) scale(.8)"/>
+        <use href="#starlight" transform="translate(474 249) scale(.65)"/>
+        <use href="#starlight" transform="translate(602 72)"/>
+        <use href="#starlight" transform="translate(877 109) scale(.75)"/>
+        <use href="#starlight" transform="translate(979 147) scale(.85)"/>
+        <use href="#starlight" transform="translate(1274 108)"/>
+        <use href="#starlight" transform="translate(1340 267) scale(.6)"/>
+        <use href="#starlight" transform="translate(741 280) scale(.8)"/>
+      </g>
+      <path d="M0 393c107 2 183-38 261-44s128 10 203 8 134-36 219-26 125 38 205 21 109-31 192-12 165 17 243-10l117 8v562H0Z" fill="#213d57"/>
+      <path d="M0 432c118-42 196-42 288-18 86 23 151-23 240-28 119-7 179 48 291 15 145-43 209-36 310-6 105 31 212 0 311-18v523H0Z" fill="#2f516c"/>
+      <path d="M0 472c91-31 205-53 316-16s171 17 258-12c125-41 176 21 276 3 111-21 174-36 254-19 111 24 188 9 336-15v487H0Z" fill="#486d87"/>
+      <g color="#315670" opacity=".79">
+        <use href="#pine" transform="translate(45 469) scale(.67)"/><use href="#pine" transform="translate(89 449) scale(.55)"/>
+        <use href="#pine" transform="translate(163 432) scale(.37)"/><use href="#pine" transform="translate(202 435) scale(.49)"/>
+        <use href="#pine" transform="translate(270 451) scale(.32)"/><use href="#pine" transform="translate(432 472) scale(.5)"/>
+        <use href="#pine" transform="translate(473 463) scale(.35)"/><use href="#pine" transform="translate(552 453) scale(.42)"/>
+        <use href="#pine" transform="translate(649 443) scale(.28)"/><use href="#pine" transform="translate(702 450) scale(.36)"/>
+        <use href="#pine" transform="translate(865 456) scale(.45)"/><use href="#pine" transform="translate(962 438) scale(.32)"/>
+        <use href="#pine" transform="translate(1021 431) scale(.43)"/><use href="#pine" transform="translate(1068 436) scale(.33)"/>
+        <use href="#pine" transform="translate(1186 458) scale(.4)"/><use href="#pine" transform="translate(1275 453) scale(.45)"/>
+        <use href="#pine" transform="translate(1332 440) scale(.45)"/><use href="#pine" transform="translate(1400 422) scale(.62)"/>
+      </g>
+      <path d="M0 547c145-64 264-53 405-4s224 26 341-15c153-54 246-29 340 1 130 42 249-15 354-57v428H0Z" fill="#63859e"/>
+      <path d="M0 566c118-37 208-48 329-7 152 51 253 44 385 20 153-28 239-45 367-19 148 31 251 22 359-12v352H0Z" fill="url(#snowbank)"/>
+      <path d="M0 570c118-37 209-48 329-7 152 51 253 44 385 20 153-28 239-45 367-19 148 31 251 22 359-12" fill="none" stroke="#bbced8" stroke-width="2.5" opacity=".7"/>
+      <path d="M0 710c159-24 258-27 386 29 144 63 281 57 415 15 124-38 223-59 357-31 118 24 204 25 282-1v178H0Z" fill="#96b1c5" opacity=".88"/>
+      <path d="M0 760c115-30 225-25 348 17 123 43 217 43 355 18 145-26 282-52 455-10 112 28 200 33 282 7v108H0Z" fill="#7093ae"/>
+      <path d="M0 799c92-25 183-28 263-9 102 25 192 63 293 63 97 0 164-26 277-38 120-12 190 28 299 36 115 9 217-8 308-22v71H0Z" fill="#547b9b"/>
+      <path d="M75 690c67-12 110-16 171-5m70 44c75 12 107 26 173 33m40 1c61 3 99-1 149-8m87-19c105-29 167-44 242-40m55 2c52 4 109 18 157 21m-990 56c57 1 89 11 119 22m497 23c65-7 130-4 198 11" fill="none" stroke="#c7d7df" stroke-width="2" stroke-linecap="round" opacity=".56"/>
+      <g color="#3b6178">
+        <use href="#pine" transform="translate(10 629) scale(1.47)"/>
+        <use href="#pine" transform="translate(89 577) scale(.84)"/>
+        <use href="#pine" transform="translate(311 576) scale(.58)"/>
+        <use href="#pine" transform="translate(586 582) scale(.62)"/>
+        <use href="#pine" transform="translate(908 560) scale(.63)"/>
+        <use href="#pine" transform="translate(1153 583) scale(.52)"/>
+        <use href="#pine" transform="translate(1349 591) scale(.87)"/>
+        <use href="#pine" transform="translate(1431 610) scale(1.26)"/>
+      </g>
+      <g color="#294e64">
+        <use href="#pine" transform="translate(26 772) scale(1.46)"/>
+        <use href="#pine" transform="translate(83 775) scale(.69)"/>
+        <use href="#pine" transform="translate(1343 774) scale(.83)"/>
+        <use href="#pine" transform="translate(1419 795) scale(1.55)"/>
+      </g>
+      <g color="#355973" opacity=".84">
+        <use href="#sprig" transform="translate(139 799) scale(1.4)"/><use href="#sprig" transform="translate(185 807) scale(.85)"/>
+        <use href="#sprig" transform="translate(304 824)"/><use href="#sprig" transform="translate(451 810) scale(.9)"/>
+        <use href="#sprig" transform="translate(668 866) scale(1.2)"/><use href="#sprig" transform="translate(696 863) scale(.8)"/>
+        <use href="#sprig" transform="translate(1023 838)"/><use href="#sprig" transform="translate(1165 839) scale(.8)"/>
+        <use href="#sprig" transform="translate(1205 846) scale(1.3)"/>
+      </g>
+    </svg>
+
+    <svg class="landscape landscape--narrow" viewBox="0 0 420 900" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#c8dce0" opacity=".68">
+        <circle cx="51" cy="154" r="1.2"/><circle cx="115" cy="171" r="1.6"/><circle cx="149" cy="126" r="1.2"/>
+        <circle cx="195" cy="162" r="1"/><circle cx="242" cy="111" r="1.1"/><circle cx="330" cy="125" r="1.4"/>
+        <circle cx="357" cy="176" r="1.1"/><circle cx="376" cy="139" r="1.4"/><circle cx="278" cy="245" r="1.3"/>
+        <circle cx="219" cy="219" r="1.2"/><circle cx="87" cy="235" r="1.1"/><circle cx="25" cy="251" r="1.2"/>
+      </g>
+      <g opacity=".7">
+        <use href="#starlight" transform="translate(73 200) scale(.8)"/>
+        <use href="#starlight" transform="translate(181 190) scale(.7)"/>
+        <use href="#starlight" transform="translate(353 217) scale(.9)"/>
+      </g>
+      <path d="M0 333c69-13 123-40 191-25 106 25 135-21 229-30v622H0Z" fill="#284762"/>
+      <path d="M0 390c78-36 152-41 209-28 95 21 147-16 211-25v563H0Z" fill="#426985"/>
+      <g color="#345671" opacity=".68">
+        <use href="#pine" transform="translate(17 385) scale(.59)"/><use href="#pine" transform="translate(50 373) scale(.38)"/>
+        <use href="#pine" transform="translate(201 361) scale(.39)"/><use href="#pine" transform="translate(370 350) scale(.36)"/>
+        <use href="#pine" transform="translate(408 341) scale(.63)"/>
+      </g>
+      <path d="M0 406c92-31 142-31 221-13 85 20 144 5 199-16v523H0Z" fill="#7295af"/>
+      <path d="M0 439c109-25 176 0 248 6 69 6 124-5 172-20v475H0Z" fill="url(#snowbank)"/>
+      <path d="M0 513c63-22 124-19 200 4 67 21 136 15 220-13" fill="none" stroke="#bcd1da" stroke-width="2.2" opacity=".77"/>
+      <path d="M0 577c98-25 121-5 201 14 77 19 135 18 219-12v321H0Z" fill="#9ab3c7"/>
+      <path d="M0 723c72-23 156-16 232 7 72 23 123 22 188 4v166H0Z" fill="#aec3d0" opacity=".55"/>
+      <path d="M0 800c84-20 158-12 218 8 84 28 148 29 202 5v87H0Z" fill="#6c90ad"/>
+      <path d="M0 849c96-28 160-20 230 3 70 23 139 22 190 4v44H0Z" fill="#527896"/>
+      <path d="M26 558c44-10 83-8 124 1m101 24c39 6 72 5 104-4M26 794c71-15 119-8 151 0m75 31c48 13 92 13 134 1" fill="none" stroke="#c4d7df" stroke-width="2" stroke-linecap="round" opacity=".73"/>
+      <g color="#416981">
+        <use href="#pine" transform="translate(15 475) scale(.83)"/><use href="#pine" transform="translate(212 471) scale(.53)"/>
+        <use href="#pine" transform="translate(410 460) scale(.76)"/>
+        <use href="#pine" transform="translate(22 788) scale(.8)"/><use href="#pine" transform="translate(409 790) scale(.77)"/>
+      </g>
+      <g color="#3e607b">
+        <use href="#sprig" transform="translate(45 837) scale(1.2)"/><use href="#sprig" transform="translate(162 842)"/>
+        <use href="#sprig" transform="translate(289 867) scale(1.2)"/><use href="#sprig" transform="translate(368 853)"/>
+      </g>
+    </svg>
+
+    <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="42" fill="url(#moonlight)"/>
+      <path d="M20 59c13-4 14-15 26-17s12 15 22 15c8 0 12-9 23-9a42 42 0 0 1-74 27c6-4-3-13 3-16Z" fill="#7ea4ac" opacity=".18"/>
+      <path d="M32 19c1 4-4 9-7 11m37-9c7 2 10 6 13 11M28 68c3 7 8 11 15 14m22-6c6-1 10-3 13-8" fill="none" stroke="#7299a2" stroke-width="1.3" stroke-linecap="round" opacity=".34"/>
+      <circle cx="64" cy="41" r="6" fill="#91adb0" opacity=".22"/>
+      <circle cx="40" cy="59" r="3" fill="#91adb0" opacity=".29"/>
+      <circle cx="55" cy="73" r="5" fill="#91adb0" opacity=".27"/>
+    </svg>
+
+    <header class="postcard-header">
+      <div>
+        <h1 id="village-title">Gingerbread Village</h1>
+        <p>Choose a cottage to light its windows.</p>
+      </div>
+      <output id="lit-count" role="status" aria-atomic="true">0 of 5 houses lit</output>
+    </header>
+
+    <div class="cottages">
+      <button type="button" class="house house--cranberry" aria-label="Cranberry Chalet" aria-pressed="false">
+        <svg viewBox="0 0 232 284" aria-hidden="true">
+          <ellipse class="house-shadow" cx="119" cy="242" rx="96" ry="15"/>
+          <path class="house-snow" d="M18 243c21-12 48-11 82-9 33 2 62-9 91-2l24 8c-18 8-30 9-46 8-31-3-59 10-86 8-19-2-48-1-65-13Z"/>
+          <path class="cookie-edge" fill="url(#dark-cookie)" d="m150 117 33-11 12 114-32 16Z"/>
+          <path class="cookie-edge" fill="url(#cookie)" d="M48 130 108 58l57 75v103l-117-1Z"/>
+          <path fill="url(#cookie-crumbs)" d="M48 130 108 58l57 75v103l-117-1Z"/>
+          <path class="cookie-edge" fill="url(#dark-cookie)" d="M151 98V54h27v57Z"/>
+          <path class="icing-edge" d="M148 55c-3-5 0-10 5-10l25-1c5 0 8 5 5 9-4 5-9 1-13 3-6 3-9-2-14 0Z"/>
+          <path d="m106 48 30-13 69 88-28 15Z" fill="#813e4d" stroke="#5e3540" stroke-width="2"/>
+          <path d="m131 46 61 81m-51-83 62 76m-61-54 18-8m-8 23 18-7m-7 21 20-8m-10 21 19-7" fill="none" stroke="#d0787a" stroke-width="1.8" opacity=".74"/>
+          <path class="cookie-edge" fill="#a85b49" d="M29 135 105 45l77 89-12 11-64-73-65 75Z"/>
+          <path class="icing-edge" d="M26 133 99 46q7-9 14-3l69 80q8 12-2 14c-6 0-8-8-14-7-8 1-8-9-14-10-10 0-6-12-15-13-8 1-7-10-13-12-7 1-8-8-11-12l-8-9-9 9c-6 3-3 12-12 13-7 2-5 10-13 11-9 1-6 11-14 12-7 2-6 11-14 12-5 2-5 9-12 8q-6-1-5-6Z"/>
+          <path class="piping" d="m58 133 49-56 45 55m-94 9q24-12 46 0 23-12 47 0"/>
+          <path d="M106 127c-5-5-15-8-15-15 0-8 10-10 15-4 6-6 15-4 15 3 0 7-9 11-15 16Z" fill="#cf6573" stroke="#fff1d8" stroke-width="2.8"/>
+          <path class="icing-edge" d="M44 227q8-5 16 0 9-7 18 0 8-4 18 0 13-5 23 0 11-4 20 0 15-5 27-1l3 9q-66 7-124 0Z"/>
+          <path class="door" d="M93 230v-39a14 14 0 0 1 28 0v39Z" fill="#814658"/>
+          <path class="piping" d="M101 229v-31m9 31v-32"/>
+          <circle cx="114" cy="211" r="2.3" fill="#f4c87f"/>
+          <g class="window-frame">
+            <rect class="window-pane" x="57" y="158" width="27" height="35" rx="3"/>
+            <rect class="window-pane" x="130" y="158" width="27" height="35" rx="3"/>
+          </g>
+          <path class="window-bar" d="M70.5 160v31M59 174.5h23m61.5-14.5v31M132 174.5h23"/>
+          <path d="M56 156h29m44 0h29M55 196h31m43 0h30" stroke="#dc7782" stroke-width="5" stroke-linecap="round"/>
+          <path class="piping" d="M58 156h25m48 0h25m-99 40h27m47 0h26m-68 42q18-5 36 0"/>
+          <path class="path-stones" d="M99 240q10-3 20 0l-2 4H98Zm2 9q12-3 24 0l3 4-28 1Zm6 10q14-4 28-1l4 5-32 2Z"/>
+          <use href="#gumdrop" x="87" y="249" color="#d78d7d"/><use href="#gumdrop" x="91" y="261" color="#e7b66b"/>
+          <use href="#gumdrop" x="132" y="245" color="#82aeb1"/><use href="#gumdrop" x="141" y="255" color="#c97c97"/><use href="#gumdrop" x="149" y="267" color="#db9d74"/>
+          <g class="candy-cane" transform="translate(170 239) rotate(8)"><use href="#cane"/></g>
+        </svg>
+      </button>
+
+      <button type="button" class="house house--mint" aria-label="Mint Sugar Cottage" aria-pressed="false">
+        <svg viewBox="0 0 232 284" aria-hidden="true">
+          <ellipse class="house-shadow" cx="114" cy="244" rx="104" ry="14"/>
+          <path class="house-snow" d="M13 240c35-9 67-12 100-5 43 10 69-10 104 5 10 5-11 10-29 11-32-1-59 12-102 6-33-5-52 1-73-17Z"/>
+          <path class="cookie-edge" fill="url(#dark-cookie)" d="m29 149 30-19 4 105-34-10Z"/>
+          <path class="cookie-edge" fill="url(#cookie)" d="M56 135h134v91q-64 12-134 8Z"/>
+          <path fill="url(#cookie-crumbs)" d="M56 135h134v91q-64 12-134 8Z"/>
+          <path class="cookie-edge" fill="#965747" d="M63 120 41 93l48-25 88 4 31 63-150 12Z"/>
+          <path fill="#507e78" stroke="#305f60" stroke-width="2" d="m68 86 101-11 37 53-150 17Z"/>
+          <path fill="none" stroke="#94b7a7" stroke-width="2" stroke-linecap="round" d="m64 112 122-15m-126 31 137-16m-83-29-6 22 5 15m37-41 3 7m-19 15 9 15m-74 10-2 13m105-35 11 12"/>
+          <path class="icing-edge" d="M29 121 56 85q3-5 14-6l95-8q8-1 12 5l23 30c7 9 12 20 9 24-3 4-9 3-12-3-3 2-10 7-14-2-4-1-9 8-15 3-6-6-8 4-14 3-7 0-7-5-12-2s-12 8-16 3c-4-5-6 0-10 3-8 6-11-4-15-2-8 5-16 7-20 2-8 7-17 12-23 6-7 7-12 2-13-4-6 2-16 2-16-6Z"/>
+          <path fill="#6f9a8a" d="M69 94q48-7 96-11l26 33c-50 2-98 15-144 15Z"/>
+          <path fill="none" stroke="#c6ddc3" stroke-width="2" stroke-linecap="round" d="m59 115 120-15m-92-8-5 19 5 13m33-35 1 18m25-20 10 17m-52 5 2 13m62-16 9 11"/>
+          <path class="cookie-edge" fill="url(#cookie)" d="m104 117 26-27 25 25v26l-51 5Z"/>
+          <path class="icing-edge" d="m98 118 28-33q4-5 9-1l26 27c4 4 0 11-5 8l-26-23-26 28q-7 4-6-6Z"/>
+          <circle class="window-pane window-frame" cx="130" cy="120" r="11"/>
+          <path class="window-bar" d="M130 111v18m-9-9h18"/>
+          <path class="icing-edge" d="M52 230q8-5 16 0 9-6 18-1 11-5 19 1 12-4 23 0 10-5 19-2 10-6 21-2 14-6 23-4l2 6q-68 17-140 9Z"/>
+          <path class="door" d="M107 232v-41a17 17 0 0 1 34 0v38Z" fill="#497d76"/>
+          <path class="piping" d="M115 225v-34a9 9 0 0 1 18 0v34m-9-42v43"/>
+          <circle cx="132" cy="209" r="2.1" fill="#f5cc82"/>
+          <path d="M66 159h7v38h-7Zm29 0h7v38h-7Zm52-5h7v38h-7Zm30-3h7v38h-7Z" fill="#5f8a77" stroke="#c3d4ae" stroke-width="1.3"/>
+          <g class="window-frame">
+            <rect class="window-pane" x="73" y="160" width="22" height="35" rx="3"/>
+            <rect class="window-pane" x="154" y="154" width="23" height="36" rx="3"/>
+          </g>
+          <path class="window-bar" d="M84 162v31m-9-16h18m72-21v32m-9-17h19"/>
+          <path class="piping" d="M64 198h39m43-5 40-4M67 149l12 1m74-5 23-3"/>
+          <path class="path-stones" d="M114 238q12-4 21-1l-1 5h-23Zm-7 9q10-2 22 0l1 5-27 1Zm-8 10q15-3 26 0l1 5-29 2Z"/>
+          <use href="#gumdrop" x="105" y="242" color="#dfac70"/><use href="#gumdrop" x="97" y="251" color="#c48191"/><use href="#gumdrop" x="91" y="262" color="#7eb29e"/>
+          <use href="#gumdrop" x="143" y="243" color="#83a8b4"/><use href="#gumdrop" x="139" y="254" color="#dc8f84"/><use href="#gumdrop" x="137" y="264" color="#edc279"/>
+          <g class="candy-cane" transform="translate(34 245) rotate(-10)"><use href="#cane"/></g>
+        </svg>
+      </button>
+
+      <button type="button" class="house house--peppermint" aria-label="Peppermint Bakery" aria-pressed="false">
+        <svg viewBox="0 0 248 284" aria-hidden="true">
+          <ellipse class="house-shadow" cx="124" cy="246" rx="114" ry="15"/>
+          <path class="house-snow" d="M10 242c23-9 52-10 81-8 26 2 46 6 73 2s48 0 66 7c-13 13-38 8-67 12-46 6-68 2-103 1-23-1-45-1-50-14Z"/>
+          <path class="cookie-edge" fill="url(#dark-cookie)" d="m172 134 35-17 9 109-38 17Z"/>
+          <path class="cookie-edge" fill="url(#cookie)" d="M41 131 119 70l63 58 1 111-140 1Z"/>
+          <path fill="url(#cookie-crumbs)" d="M41 131 119 70l63 58 1 111-140 1Z"/>
+          <path class="cookie-edge" fill="#a46140" d="M167 81V38l21-3 6 78Z"/>
+          <path class="icing-edge" d="M161 36c0-6 7-8 14-8l14-1c8 0 10 9 5 11-5 3-8 0-11 2-7 3-10-1-17 1-3 1-5-2-5-5Z"/>
+          <path class="cookie-edge" fill="#ac684b" d="M109 45 139 31l86 100-33 13Z"/>
+          <path fill="#b66c4c" d="M141 39 211 126l11-2-76-90Z"/>
+          <path d="m143 48 12-7m-1 22 13-7m1 24 10-5m2 19 13-6m-1 22 14-6m-1 22 14-7" fill="none" stroke="#e7aa72" stroke-linecap="round" stroke-width="2.3"/>
+          <path class="cookie-edge" fill="#bd7849" d="M24 137 110 44l90 90-13 13-78-75-69 76Z"/>
+          <path class="icing-edge" d="M21 135 104 44c6-6 10-9 15-4l77 81c10 10 3 18-4 15-4-1-5-5-11-5s-8-11-15-10c-8 0-8-12-15-12-9 0-8-13-16-13-5-1-8-7-12-11l-13-12-12 12c-4 5-6 11-11 11-8 1-7 13-15 13-8 1-8 11-15 12-7 0-7 9-14 10-6 1-6 7-13 9-5 1-9-1-9-5Z"/>
+          <path class="piping" d="m49 136 61-57 62 58m-122 3q16-6 31-4m59 0q16-2 31 4"/>
+          <use href="#peppermint" transform="translate(111 119) scale(1.22)" color="#c65362"/>
+          <path d="M67 139c7 9 15 16 25 18m58-18c-8 9-14 15-24 18" fill="none" stroke="#f9e8cd" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5"/>
+          <path class="icing-edge" d="M38 230q11-5 19 1 12-5 24 0 8-5 18 0 10-4 20-1 9-3 22 1 11-6 22-1 11-4 23-2l1 11q-77 5-148 1Z"/>
+          <path class="door" d="M90 235v-45q0-16 21-28 20 12 20 28v45Z" fill="#a9525b"/>
+          <path class="piping" d="M97 231v-40q0-11 14-21 13 10 13 21v40m-13-58v58"/>
+          <path d="M103 204h4m8 0h4" stroke="#fadc9b" stroke-width="2.5" stroke-linecap="round"/>
+          <g class="window-frame">
+            <path class="window-pane" d="M52 205v-25a13 13 0 0 1 26 0v25Z"/>
+            <path class="window-pane" d="M144 205v-25a13 13 0 0 1 26 0v25Z"/>
+            <path class="window-pane" d="m191 204-2-29q5-13 15-14l3 40Z"/>
+          </g>
+          <path class="window-bar" d="M65 168v35m-11-19h22m81-16v35m-11-19h22m29-18 2 36m-9-19 16-5"/>
+          <path d="M50 208h30m62 0h30" stroke="#d47770" stroke-width="7" stroke-linecap="round"/>
+          <path class="piping" d="M51 207h28m64 0h28m-128 32 142-1"/>
+          <path d="M45 143q6 11 12 0 5 10 11 0m84 0q5 10 11 0 5 9 12 1" fill="none" stroke="#ffdfae" stroke-width="2"/>
+          <path class="path-stones" d="M98 243q14-3 26 0l1 5H98Zm0 10q16-4 29 0l1 5q-17 3-31 0Zm-3 11q20-4 36 0l4 5q-23 4-42 1Z"/>
+          <use href="#gumdrop" x="89" y="246" color="#ebad7b"/><use href="#gumdrop" x="87" y="257" color="#cb829a"/><use href="#gumdrop" x="82" y="270" color="#7fae9d"/>
+          <use href="#gumdrop" x="134" y="246" color="#9db7c6"/><use href="#gumdrop" x="139" y="257" color="#dd9e80"/><use href="#gumdrop" x="145" y="271" color="#d98590"/>
+          <g class="candy-cane" transform="translate(177 249) rotate(7)"><use href="#cane"/></g>
+        </svg>
+      </button>
+
+      <button type="button" class="house house--blueberry" aria-label="Blueberry Bell Cottage" aria-pressed="false">
+        <svg viewBox="0 0 232 284" aria-hidden="true">
+          <ellipse class="house-shadow" cx="111" cy="245" rx="94" ry="14"/>
+          <path class="house-snow" d="M15 245c23-12 56-14 86-10 28 4 56-3 79 0 8 1 26 4 34 10-14 8-36 9-53 7-32-3-49 12-82 8-27-4-52-3-64-15Z"/>
+          <path class="cookie-edge" fill="url(#dark-cookie)" d="m150 137 38-14-1 104-37 12Z"/>
+          <path class="cookie-edge" fill="url(#cookie)" d="M49 140c20-23 43-56 57-83 10 28 33 63 56 83l-2 99H49Z"/>
+          <path fill="url(#cookie-crumbs)" d="M49 140c20-23 43-56 57-83 10 28 33 63 56 83l-2 99H49Z"/>
+          <path d="m99 61 31-14q25 53 68 87l-30 12Z" fill="#546480" stroke="#3c415a" stroke-width="2"/>
+          <path d="M128 54q16 48 56 78m-57-62 13-5m-5 23 15-5m-3 23 16-6m0 22 17-6" fill="none" stroke="#8da9bf" stroke-width="2" stroke-linecap="round"/>
+          <path class="cookie-edge" fill="#826475" d="M31 144q44-35 72-93 28 56 70 89l-8 13q-41-28-63-73-23 48-62 76Z"/>
+          <path class="icing-edge" d="M27 144q43-34 70-92 5-10 10-2 25 53 68 83c7 5 5 13-2 13-9 0-11-9-18-8-8 0-7-11-15-11-6-1-8-6-12-10-10-3-5-13-13-15-6-2-4-8-9-11l-4-12-8 14c-4 9-10 9-12 18-4 7-10 5-13 12-4 10-10 3-14 12-4 8-10 3-16 11-9 8-16 3-12-2Z"/>
+          <path class="piping" d="M55 143q28-18 46-56 20 38 52 54m-97 11q11-7 22-3m47 0q8-5 21 1"/>
+          <path d="M95 133h14m-7-7v14m-5-12 10 10m0-10-10 10" stroke="#fff0d5" stroke-width="2" stroke-linecap="round"/>
+          <circle class="window-frame window-pane" cx="102" cy="154" r="10"/>
+          <path class="window-bar" d="M102 146v16m-8-8h16"/>
+          <path class="icing-edge" d="M46 231q9-4 17 0 10-6 21-1 9-3 17 1 9-5 21-1 7-6 18-1 9-4 23-3l1 11q-58 9-118 2Z"/>
+          <path class="door" d="M87 236v-30q0-16 15-27 15 11 15 27v29Z" fill="#6e6480"/>
+          <path class="piping" d="M94 232v-25q0-10 8-19 8 8 8 19v25"/>
+          <circle cx="108" cy="219" r="2.2" fill="#f8d390"/>
+          <g class="window-frame">
+            <rect class="window-pane" x="55" y="173" width="23" height="31" rx="5"/>
+            <rect class="window-pane" x="126" y="173" width="25" height="31" rx="5"/>
+          </g>
+          <path class="window-bar" d="M66.5 175v27m-10-15h20m62-12v27m-11-15h22"/>
+          <path d="M54 172q12-8 25 0m45 0q13-8 28 0m-98 34h25m45 0h28" fill="none" stroke="#94bbbe" stroke-width="4" stroke-linecap="round"/>
+          <path class="piping" d="M166 214l16-6m-14 12 10-3"/>
+          <path class="path-stones" d="M92 243q9-4 20-1l2 5H91Zm6 9q12-3 21 0l3 4-26 2Zm7 10q12-4 26-2l7 6-33 2Z"/>
+          <use href="#gumdrop" x="82" y="247" color="#85b6b4"/><use href="#gumdrop" x="86" y="259" color="#daa57e"/>
+          <use href="#gumdrop" x="124" y="246" color="#d28291"/><use href="#gumdrop" x="132" y="256" color="#e1bb79"/><use href="#gumdrop" x="144" y="266" color="#99a8c8"/>
+          <g class="candy-cane" transform="translate(155 243) rotate(11)"><use href="#cane"/></g>
+        </svg>
+      </button>
+
+      <button type="button" class="house house--maple" aria-label="Maple Toffee House" aria-pressed="false">
+        <svg viewBox="0 0 232 284" aria-hidden="true">
+          <ellipse class="house-shadow" cx="118" cy="245" rx="105" ry="15"/>
+          <path class="house-snow" d="M13 243c22-10 51-11 75-8 25 3 54 0 75-1 30-1 46 0 58 10-20 10-47 12-69 9-20-2-43 8-68 7-27-1-52-2-71-17Z"/>
+          <path class="cookie-edge" fill="url(#cookie)" d="m85 127 101-9 23 16-3 101-119 4Z"/>
+          <path fill="url(#cookie-crumbs)" d="m85 127 101-9 23 16-3 101-119 4Z"/>
+          <path class="cookie-edge" fill="url(#dark-cookie)" d="m29 144 45-59 48 62v88l-90-5Z"/>
+          <path fill="url(#cookie-crumbs)" d="m29 144 45-59 48 62v88l-90-5Z"/>
+          <path class="cookie-edge" fill="#985437" d="m159 113-1-57 25-3 4 67Z"/>
+          <path class="icing-edge" d="M153 57c-1-5 4-8 8-9l21-1q8 0 7 6c-1 7-7 3-11 6-4 3-7-2-11 0-7 4-12 3-14-2Z"/>
+          <path d="m68 77 109-2 44 58-108 10Z" fill="#a35548" stroke="#793f3c" stroke-width="2.5"/>
+          <path d="m84 87 99-3m-90 14 98-3m-87 16 97-4m-88 17 97-5M108 83l34 51m-18-51 34 49m-17-50 34 49m-18-50 34 49m-18-50 36 48" fill="none" stroke="#e6a170" stroke-width="1.6" opacity=".83"/>
+          <path class="icing-edge" d="M68 76q24-7 110-6 7 0 11 7l9 11q3 7-3 6-6 1-8-8-7 2-13-4-8 4-14-1-8 6-15 1-8 5-15 0-8 5-16 1-13 5-19-1-7 4-12 2Z"/>
+          <path class="icing-edge" d="m96 130 118-8q10 1 9 8c-1 6-7 10-12 5-4-5-8 8-14 2-6-6-9 7-15 1-5-5-9 8-16 3-7-5-8 7-15 3-7-4-7 6-15 4-7-3-9 6-15 2Z"/>
+          <path class="cookie-edge" fill="#b7784d" d="m16 145 56-69 64 67-10 10-54-53-44 56Z"/>
+          <path class="icing-edge" d="m14 143 52-65q6-8 13-2l56 57c6 7 3 14-4 13-7 0-8-9-16-9-7-1-5-10-12-10-8-1-7-10-14-11-7-1-9-10-17-17-4 6-9 10-11 16-3 7-10 4-13 10-2 7-10 4-12 11-2 7-8 4-12 10-5 8-14 2-10-3Z"/>
+          <path class="piping" d="m38 144 34-40 41 39m-74 9q17-9 31-6m7-1q14-3 31 5"/>
+          <use href="#peppermint" transform="translate(74 135) scale(.78)" color="#db9270"/>
+          <path class="icing-edge" d="M28 223q8-3 15 2 8-5 17 0 6-4 15 2 9-3 18 2 7-5 16-1 9-4 17 1 10-5 20 0 10-4 20 0 12-5 21-1 11-5 21-3v9q-93 12-179-3Z"/>
+          <path class="door" d="M59 228v-37a15 15 0 0 1 30 0v39Z" fill="#9b5f4a"/>
+          <path class="piping" d="M66 225v-33a8 8 0 0 1 16 0v34m-8-42v43"/>
+          <circle cx="81" cy="210" r="2.2" fill="#f8d390"/>
+          <g class="window-frame">
+            <path class="window-pane" d="M43 193v-25a7 7 0 0 1 14 0v25Z"/>
+            <path class="window-pane" d="M96 194v-25a7 7 0 0 1 14 0v25Z"/>
+            <rect class="window-pane" x="131" y="164" width="25" height="36" rx="3"/>
+            <rect class="window-pane" x="173" y="161" width="25" height="36" rx="3"/>
+          </g>
+          <path class="window-bar" d="M50 164v27m-6-13h12m47-13v27m-6-13h12m35-13v32m-11-16h21m31.5-19v32m-10.5-16h21"/>
+          <path d="M130 201h28m14-2 27-2" stroke="#d18a72" stroke-width="6" stroke-linecap="round"/>
+          <path class="piping" d="M130 201h27m15-2 27-2m-66 19q12-7 23 0 12-7 24-1 10-7 19-3"/>
+          <path class="path-stones" d="M62 238q12-3 22 0l-1 5H59Zm-7 10q13-3 24 0l1 5-28 1Zm-8 11q13-4 29 0v6l-34 2Z"/>
+          <use href="#gumdrop" x="52" y="241" color="#d88795"/><use href="#gumdrop" x="44" y="251" color="#edb47b"/><use href="#gumdrop" x="35" y="264" color="#87aaa7"/>
+          <use href="#gumdrop" x="91" y="243" color="#8db3c5"/><use href="#gumdrop" x="89" y="254" color="#df9c7d"/><use href="#gumdrop" x="87" y="266" color="#d67b91"/>
+          <g class="candy-cane" transform="translate(172 243) rotate(8)"><use href="#cane"/></g>
+        </svg>
+      </button>
+    </div>
+
+    <div class="snowfall" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

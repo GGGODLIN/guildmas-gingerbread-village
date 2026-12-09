@@ -1,0 +1,426 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #10223c;
+  color: #eaf3ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.village {
+  position: relative;
+  isolation: isolate;
+  min-height: max(600px, 100svh);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 73% 34%, #5b7d8a80, transparent 33%),
+    linear-gradient(180deg, #101b33 0%, #203852 39%, #4e748d 72%, #547b9b 100%);
+}
+
+.village::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: clamp(10px, 1.65vw, 28px);
+  border: 1px solid #d8e9ed32;
+  pointer-events: none;
+}
+
+.art-definitions {
+  position: absolute;
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.landscape--narrow {
+  display: none;
+}
+
+.moon {
+  position: absolute;
+  inset-block-start: 19%;
+  inset-inline-start: 72%;
+  width: clamp(4.35rem, 7.6vw, 7.2rem);
+  border-radius: 50%;
+  background: radial-gradient(circle, #f7ecc263, #f7ecc219 63%, transparent 72%);
+  box-shadow: 0 0 55px 10px #e3e8bf26;
+  pointer-events: none;
+}
+
+.postcard-header {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: clamp(3rem, 8.3vh, 6.2rem);
+  inset-inline: max(7.2%, calc((100% - 1300px) / 2));
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.7rem 2rem;
+}
+
+.postcard-header h1 {
+  margin: 0;
+  color: #f3f7ef;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.9vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 -1px #ffffff, 0 2px #9cb5c2, 0 5px 16px #112a48;
+}
+
+.postcard-header p {
+  margin: 0.75rem 0 0;
+  color: #d8e6ec;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+#lit-count {
+  display: flex;
+  align-items: center;
+  gap: 0.63rem;
+  padding-block-end: 0.55rem;
+  border-block-end: 1px solid #d8e9ed4a;
+  color: #f2e5c8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#lit-count::before {
+  content: "";
+  width: 0.36rem;
+  height: 0.36rem;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.cottages {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  inset-block-end: 16%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.17fr 0.96fr 1.03fr;
+  align-items: end;
+  width: min(90%, 1450px);
+  margin-inline: auto;
+}
+
+.house {
+  position: relative;
+  inset-block-start: var(--slope);
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.house svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.house--cranberry {
+  --slope: -0.85rem;
+}
+
+.house--mint {
+  --slope: 1rem;
+}
+
+.house--peppermint {
+  --slope: 0.32rem;
+}
+
+.house--blueberry {
+  --slope: 0.9rem;
+}
+
+.house--maple {
+  --slope: -1.4rem;
+}
+
+.house-shadow {
+  fill: #3c6381;
+  opacity: 0.57;
+}
+
+.house-snow {
+  fill: #ccdde0;
+}
+
+.cookie-edge {
+  stroke: #703d32;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.icing-edge {
+  fill: url(#icing);
+  stroke: #d0dcd1;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.piping {
+  fill: none;
+  stroke: #ffe7c8;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.door {
+  stroke: #f5dcba;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.window-frame {
+  stroke: #ffdfba;
+  stroke-width: 3.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.window-bar {
+  fill: none;
+  stroke: #edcfae;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.path-stones {
+  fill: #7695ac;
+  stroke: #c4d8da;
+  stroke-width: 1;
+}
+
+@media (max-width: 720px) {
+  .village {
+    min-height: max(680px, 100svh);
+    background:
+      radial-gradient(ellipse at 73% 30%, #5b7d8a80, transparent 35%),
+      linear-gradient(180deg, #101b33 0%, #203852 36%, #4e748d 72%, #527896 100%);
+  }
+
+  .landscape--wide {
+    display: none;
+  }
+
+  .landscape--narrow {
+    display: block;
+  }
+
+  .moon {
+    inset-block-start: 20%;
+    inset-inline-start: 68%;
+  }
+
+  .postcard-header {
+    inset-block-start: 2.5rem;
+    inset-inline: 7.5%;
+    flex-wrap: wrap;
+  }
+
+  .postcard-header p {
+    margin-top: 0.45rem;
+  }
+
+  #lit-count {
+    padding-block-end: 0.32rem;
+    font-size: 0.8125rem;
+  }
+
+  .cottages {
+    inset-block-end: 13.5%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: clamp(0.85rem, 3.2vh, 1.9rem);
+    width: min(93%, 450px);
+  }
+
+  .house--cranberry,
+  .house--mint {
+    grid-column: span 3;
+    width: 94%;
+    justify-self: center;
+  }
+
+  .house--peppermint,
+  .house--blueberry,
+  .house--maple {
+    grid-column: span 2;
+  }
+
+  .house--cranberry {
+    --slope: -0.42rem;
+  }
+
+  .house--mint {
+    --slope: 0.63rem;
+  }
+
+  .house--peppermint {
+    --slope: -0.4rem;
+  }
+
+  .house--blueberry {
+    --slope: 0.45rem;
+  }
+
+  .house--maple {
+    --slope: -0.65rem;
+  }
+}
+
+/* House lights and candy canes */
+.house .window-pane {
+  fill: #343752;
+}
+
+.house[aria-pressed="true"] .window-pane {
+  fill: #ffdc8b;
+  filter: drop-shadow(0 0 3px #ffab56);
+}
+
+.house .candy-cane {
+  visibility: hidden;
+}
+
+.house[aria-pressed="true"] .candy-cane {
+  visibility: visible;
+}
+
+.house:focus-visible {
+  outline: 2px solid #fff2c9;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #352641;
+}
+
+@media (hover: hover) {
+  .house:hover > svg {
+    filter: brightness(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .house[aria-pressed="true"] .candy-cane {
+    animation: candy-cane-drop 340ms ease-out both;
+  }
+}
+
+@keyframes candy-cane-drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Snowfall */
+.snowfall {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall::before,
+.snowfall::after {
+  position: absolute;
+  inset: calc(-1 * var(--snowfall-travel)) -20px 0;
+  content: "";
+  background-size: 100% var(--snowfall-travel);
+  background-repeat: repeat-y;
+  pointer-events: none;
+  animation: village-snowfall var(--snowfall-duration) linear var(--snowfall-delay) infinite;
+}
+
+.snowfall::before {
+  --snowfall-travel: 320px;
+  --snowfall-duration: 24s;
+  --snowfall-delay: -7s;
+  --snowfall-drift: 10px;
+  --snowfall-flake: rgb(212 233 255 / 55%);
+  background-image:
+    radial-gradient(circle at 4% 45px, var(--snowfall-flake) 0.7px, transparent 1.5px),
+    radial-gradient(circle at 10% 168px, var(--snowfall-flake) 0.9px, transparent 1.7px),
+    radial-gradient(circle at 16% 278px, var(--snowfall-flake) 0.6px, transparent 1.4px),
+    radial-gradient(circle at 23% 22px, var(--snowfall-flake) 0.9px, transparent 1.7px),
+    radial-gradient(circle at 29% 214px, var(--snowfall-flake) 0.7px, transparent 1.5px),
+    radial-gradient(circle at 35% 113px, var(--snowfall-flake) 0.8px, transparent 1.6px),
+    radial-gradient(circle at 42% 303px, var(--snowfall-flake) 0.9px, transparent 1.7px),
+    radial-gradient(circle at 48% 173px, var(--snowfall-flake) 0.6px, transparent 1.4px),
+    radial-gradient(circle at 55% 66px, var(--snowfall-flake) 0.9px, transparent 1.7px),
+    radial-gradient(circle at 61% 254px, var(--snowfall-flake) 0.7px, transparent 1.5px),
+    radial-gradient(circle at 69% 132px, var(--snowfall-flake) 0.8px, transparent 1.6px),
+    radial-gradient(circle at 76% 199px, var(--snowfall-flake) 0.6px, transparent 1.4px),
+    radial-gradient(circle at 83% 33px, var(--snowfall-flake) 0.8px, transparent 1.6px),
+    radial-gradient(circle at 90% 286px, var(--snowfall-flake) 0.9px, transparent 1.7px),
+    radial-gradient(circle at 96% 97px, var(--snowfall-flake) 0.7px, transparent 1.5px);
+}
+
+.snowfall::after {
+  --snowfall-travel: 460px;
+  --snowfall-duration: 19s;
+  --snowfall-delay: -11s;
+  --snowfall-drift: -16px;
+  --snowfall-flake: rgb(244 249 255 / 75%);
+  background-image:
+    radial-gradient(circle at 7% 331px, var(--snowfall-flake) 1.2px, transparent 2.5px),
+    radial-gradient(circle at 14% 82px, var(--snowfall-flake) 1.1px, transparent 2px),
+    radial-gradient(circle at 22% 220px, var(--snowfall-flake) 1.6px, transparent 2.8px),
+    radial-gradient(circle at 33% 389px, var(--snowfall-flake) 1px, transparent 2.1px),
+    radial-gradient(circle at 40% 128px, var(--snowfall-flake) 1.3px, transparent 2.4px),
+    radial-gradient(circle at 51% 310px, var(--snowfall-flake) 1.1px, transparent 2px),
+    radial-gradient(circle at 59% 45px, var(--snowfall-flake) 1.5px, transparent 2.6px),
+    radial-gradient(circle at 67% 247px, var(--snowfall-flake) 1.2px, transparent 2.3px),
+    radial-gradient(circle at 77% 426px, var(--snowfall-flake) 1.4px, transparent 2.6px),
+    radial-gradient(circle at 86% 166px, var(--snowfall-flake) 1px, transparent 2px),
+    radial-gradient(circle at 95% 288px, var(--snowfall-flake) 1.4px, transparent 2.7px);
+}
+
+/* Each layer falls exactly one tile per loop, keeping the repeat seamless. */
+@keyframes village-snowfall {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(var(--snowfall-drift), calc(var(--snowfall-travel) / 2));
+  }
+
+  100% {
+    transform: translate(0, var(--snowfall-travel));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall::before,
+  .snowfall::after {
+    animation: none;
+  }
+}
